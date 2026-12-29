@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#ffffff">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>S7X 烘焙节奏模拟器 · 2.5 · 动态 RoR</title>
+<link rel="icon" href="data:image/png;base64,@@LOGO@@">
+<style>@@CSS@@</style>
+</head><body>
+<header>
+<div class="brand"><span class="mark" role="img" aria-label="S7X"></span><h1>烘焙节奏模拟器</h1></div>
+<nav><button id="settings">区间设置</button><button id="library">曲线库</button><button id="compare"><span>选择对照</span>@@ChevronDown@@</button><button id="save" class="primary">保存当前曲线</button></nav>
+</header>
+<div id="storageWarn" role="status" hidden>当前浏览器无法保存记录，请在关闭页面前从曲线库导出备份。</div>
+<main>@@MOBILE@@
+<section class="board" aria-label="模拟工作区">
+<aside id="params">
+<button id="total" title="设定目标总时间和分配方式"><span>总时间 <small>Total Time</small>@@Pencil@@</span><b>10:00</b></button>
+<div id="fields"></div>
+<div class="modes"><div class="switch"><button id="free" aria-pressed="true">自由调整</button><button id="lock" aria-pressed="false">锁定总时长</button></div>
+<label id="compWrap" hidden>自动补时区间<select id="comp" aria-label="自动补时区间"></select></label>
+</div>
+</aside>
+<div class="graph">
+<div class="plotTitle"><h2>豆表温度<span class="dt">曲线</span><span class="mobileUnit">°C</span> <small>Bean Temp. Curve</small></h2>
+<div class="legend"><span class="trace">当前模拟</span><button class="trace ref" id="refName" hidden></button><span class="trace dots">投豆设定 → TP</span></div></div>
+<div id="phase" aria-label="各阶段时间占比"></div>
+<div class="plot" id="topPlot"><canvas id="tempChart" aria-label="按时间绘制的模拟豆表温度，豆表实线，投豆设定至 TP 为虚线"></canvas><div class="probe" hidden id="tempProbe"><i></i></div></div>
+<div class="plotTitle lower"><div class="rateBar">
+<h2>RoR<span class="units">°C / 30 秒</span></h2>
+<div class="viewChoice" role="group" aria-label="RoR 显示方式"><button id="showDynamic">动态</button><button id="showAverage">平均</button></div>
+<button id="shape" title="调整各区间内的升温节奏">@@ChartSpline@@<span id="shapeValue">区间曲率</span></button>
+<span id="rorKey">区间平均</span></div>
+<button id="mSegments">分段明细@@ChevronRight@@</button><button id="difference" hidden></button></div>
+<div class="plot" id="lowPlot"><canvas id="rorChart" aria-label="各区间平均升温率，横向宽度表示持续时间"></canvas><div class="probe" hidden id="rorProbe"><i></i></div></div>
+</div>
+</section>
+<section id="bank" aria-label="各区间时长，点击可输入分秒或拖动滑条"></section>
+</main>
+<footer><div><button id="undo" title="撤销上次修改">@@Undo2@@撤销</button><button id="redo" title="重做">@@Redo2@@重做</button><button id="reset">重置模拟</button></div>
+<span id="hint">点击数字直接编辑，拖动滑条按秒调整</span><div><button id="segments">分段明细</button><button id="help">@@CircleHelp@@计算说明</button></div></footer>
+<div id="tooltip" hidden></div>
+<div id="notice" role="status" aria-live="polite" hidden></div>
+<dialog id="panel" aria-labelledby="heading">
+<div class="panelTop"><h2 id="heading"></h2><button id="close" aria-label="关闭">@@X@@</button></div>
+<div id="content"></div>
+</dialog>
+<input type="file" accept=".json,application/json" hidden id="importer">
+<script>
+'use strict';
+@@CORE@@
+@@DRAW@@
+@@TRAJECTORY@@
+@@DYNAMIC@@
+@@POINTS@@
+@@APP@@
+@@TOUCH@@
+@@SYNC@@
+@@PANELS@@
+</script>
+</body></html>

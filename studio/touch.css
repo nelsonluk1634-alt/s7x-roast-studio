@@ -1,0 +1,258 @@
+/* Compact studio. Keep orientation changes entirely in CSS so open drafts survive. */
+@media(max-width:950px),(max-width:1366px) and (pointer:coarse){
+ :root{--inL:env(safe-area-inset-left,0px);--inR:env(safe-area-inset-right,0px);--room:calc(100dvh - var(--safeT) - var(--safeB))}
+ .board{max-height:none}
+ .plotTitle h2 small,#mNav #mHome{display:none}
+ #mNav{border-top:1px solid #0001}
+ #mNav button{font-size:12px;gap:2px}
+ #mNav #mCurve{color:var(--ink)}
+ #mNav #mCurve svg{color:var(--red)}
+ #mHead button,#mParams,#mMode,#mSlide button{position:relative}
+ #mHead button:after,#mParams:after,#mSlide button:after{content:'';position:absolute;inset:-3px 0}
+ #mTabs button,#mRange,#mSlide button,.shaping button,.shaping canvas{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+ #mRange{min-width:0}
+ #mRange::-webkit-slider-thumb{width:28px;height:28px;border-width:9px}
+ #mTabs button:disabled{background:var(--wash)}
+ #mData>div:first-child{flex:1.4}
+ #mData>div:last-child{flex:none}
+ #mData label{font-size:clamp(12px,3.3vw,15px);letter-spacing:-.015em}
+ #mTime{width:100%;appearance:none;-webkit-appearance:none}
+ #mInfo.readingNow>button{display:none}
+ #mProbe{display:grid;align-items:center;grid-template-columns:1fr 1.2fr 1.08fr 36px;gap:4px;width:100%;line-height:1.13}
+ #mProbe>div{display:grid;gap:1px;min-width:0}
+ #mProbe span,#mProbe small{color:var(--muted);font-size:12px;white-space:nowrap;letter-spacing:-.02em}
+ #mProbe small:empty{display:none}
+ #mProbe b{font-size:clamp(17px,min(5.8vw,3.2dvh),26px)}
+ #mProbe #mSpeed{color:var(--red)}
+ #mDismiss{min-height:36px;background:var(--wash);border-radius:50%}
+ #mDismiss svg{width:20px;height:20px}
+ #phase .phaseBtn{font-size:clamp(11px,3.15vw,14px)}
+ #phase .compact{font-size:11px}
+ #phase .phaseBtn:nth-child(3){min-width:21px}
+ .lower .viewChoice button,#shape,#mSegments{font-size:13px;min-height:clamp(27px,4.4dvh,36px);position:relative}
+ .lower .viewChoice button:after,#shape:after,#mSegments:after{content:'';position:absolute;inset:-4px 0}
+ #shape{border-color:#e8b1bb;color:#b71430;background:#fff7f8}
+ #shape.accent{background:var(--pink);border-color:var(--red)}
+ #panel{margin:auto;max-height:calc(var(--room) - 10px);max-width:calc(100vw - var(--inL) - var(--inR) - 12px)}
+ #panel[open]{position:fixed;inset:var(--safeT) var(--inR) var(--safeB) var(--inL)}
+ #panel input:not([type=range]):not([type=checkbox]),#panel select{font-size:16px}
+ #panel #content{min-height:0}
+ #panel .actions{position:sticky;bottom:0;z-index:3;background:#fff;box-shadow:0 16px 0 white}
+ #panel #close{min-width:40px;min-height:40px}
+ #panel.shaping{--gut:clamp(10px,3.4vw,22px);width:min(100vw,740px);max-height:var(--room);height:min(var(--room),940px);border-top-width:3px;overflow:hidden}
+ #panel.shaping .panelTop{padding:3px var(--gut);min-height:46px}
+ #panel.shaping .panelTop h2{font-size:18px}
+ #panel.shaping #content{display:flex;flex-direction:column;flex:1 1 auto;padding:9px var(--gut) 0;gap:8px}
+ #panel.shaping #content>*{flex-shrink:0;min-width:0}
+ #panel.shaping #curveBox{flex:1 1 auto;min-height:146px;height:auto;margin:0}
+ #panel.shaping #curveStats{padding:0 0 8px;margin:0;font-size:13px}
+ #panel.shaping #curveStats b{font-size:16px;margin-top:3px;white-space:nowrap}
+ #panel.shaping .curveTabs{gap:5px}
+ #panel.shaping .curveTabs button{height:40px;font-size:15px}
+ #panel.shaping .curveLegend{gap:9px}
+ #panel.shaping .curveLegend b{font-size:17px}
+ #panel.shaping .curveLegend span,#panel.shaping .curveLegend small{font-size:12px}
+ #panel.shaping #ptNegativeRow,.shaping .migration{margin:0}
+ #panel.shaping #ptNegativeRow{background:var(--wash);border-radius:5px;padding:0 9px}
+ #panel.shaping .pointTools button{min-height:39px;padding-inline:9px}
+ #panel.shaping #pointEdit{padding:9px 11px;margin:8px 0 0;text-align:left;border-radius:8px}
+ #panel.shaping .ptRead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px}
+ #panel.shaping #pointIds{grid-column:1/-1;justify-content:center;gap:clamp(7px,2.5vw,16px);min-height:36px}
+ #panel.shaping #pointIds button{width:36px;height:36px;font-size:15px}
+ #panel.shaping #timeStep button{height:38px;min-width:40px;font-size:14px}
+ #ptTime{font-size:16px}
+ #panel.shaping #bendLabel{font-size:14px;white-space:nowrap}
+ #panel.shaping #bendLabel b{font-size:21px}
+ #panel.shaping .ptSlider{gap:10px;margin:3px 0}
+ #panel.shaping .ptSlider button{padding:0 7px;min-height:38px}
+ #panel.shaping #bend{width:0;flex:1 1 0%;min-width:0;touch-action:none}
+ #panel.shaping #curveTip{min-height:1.5em;font-size:13px;line-height:1.4}
+ #panel.shaping .actions{padding:7px 0;margin:0;flex-wrap:nowrap}
+ #panel.shaping .actions button{min-height:40px}
+ #panel.shaping .actions>div{flex-wrap:nowrap}
+ @media(orientation:portrait),(max-width:519px){
+  .graph{grid-template-rows:clamp(29px,4.6dvh,44px) clamp(25px,3.7dvh,36px) minmax(0,1.34fr) clamp(35px,5.4dvh,48px) minmax(0,1fr)}
+  #mInfo{gap:4px}
+  #mAdjust{--et:clamp(101px,15.6dvh,145px)}
+  #mTabs{height:clamp(47px,7.1dvh,67px)}
+  #mSlide button{min-height:39px}
+  #panel.shaping{max-width:100vw;border-radius:0}
+  #mInfo.readingNow #mProbe:has(small:not(:empty)) b{font-size:clamp(16px,2.9dvh,23px)}
+  @media(max-height:715px){
+   #panel.shaping #content{gap:5px;padding-top:5px}
+   #panel.shaping #curveStats{padding-bottom:4px}
+   #panel.shaping #pointEdit{padding-block:6px;margin-top:5px}
+   #panel.shaping .curveTabs button{height:35px}
+   #panel.shaping .pointTools button{min-height:35px}
+   #panel.shaping #curveBox{min-height:120px}
+   #panel.shaping #curveTip{font-size:12px}
+  }
+ }
+ @media(max-width:420px){
+  .lower .rateBar .units{display:none}
+  .lower .rateBar{gap:5px}
+  .lower .viewChoice button,#shape{padding-inline:6px}
+ }
+ @media(max-width:360px){
+  #mHead{gap:3px}
+  #mParams{padding:0 6px}
+  #mMode,#mParams{gap:3px}
+  #mData{gap:4px}
+  #mData>div:last-child span{font-size:11px}
+  #phase .phaseBtn.compact{font-size:10px}
+  #panel.shaping #bendLabel span{display:none}
+  #panel.shaping .pointTools button{font-size:12px;padding-inline:5px}
+  #panel.shaping #curveStats b{font-size:14px}
+  #panel.shaping .curveLegend{gap:5px}
+  #panel.shaping #content .actions button{font-size:13px}
+  .lower .viewChoice button,#shape,#mSegments{font-size:12px;padding-inline:4px}
+ }
+
+ @media(orientation:landscape) and (min-width:520px){
+  :root{--gap:clamp(14px,2.7vw,30px);--sp:max(12px,var(--inL),var(--inR));--side:clamp(224px,35vw,415px)}
+  main{min-height:calc(290px + var(--safeT) + var(--safeB));grid-template-rows:clamp(39px,12dvh,60px) clamp(46px,14dvh,76px) minmax(0,1fr)}
+  #mHead{gap:clamp(7px,1.8vw,24px)}
+  #mHead [id$=Wide]{min-width:32px}
+  #mProbe{grid-template-columns:1fr 1.21fr 1.15fr 30px;gap:2px}
+  #mProbe span,#mProbe small{font-size:11px}
+  #mProbe b{font-size:clamp(15px,4.2dvh,24px)}
+  #mDismiss{min-height:30px}
+  .graph{grid-template-rows:clamp(25px,8dvh,44px) clamp(22px,6dvh,32px) minmax(0,1.32fr) clamp(33px,9.6dvh,45px) minmax(0,1fr)}
+  #mAdjust{grid-template-rows:minmax(0,.88fr) minmax(94px,1fr) auto;gap:clamp(4px,1.5dvh,12px)}
+  #mTabs{grid-template-rows:repeat(2,minmax(0,1fr))}
+  #mEdit{padding:0 clamp(8px,1.3vw,16px)}
+  #mData{gap:4px}
+  #mData label,#mData>div:last-child span{font-size:clamp(11px,1.46vw,14px)}
+  #mData label{white-space:normal;line-height:1.06}
+  #mRate,#mTime{font-size:clamp(23px,min(4vw,8dvh),42px)}
+  #mRate.longRate{font-size:clamp(18px,3vw,25px)}
+  #mData>div{padding-top:3px;gap:1px}
+  #mSlide{gap:8px}
+  #mSlide button{width:clamp(39px,5.6vw,56px)}
+  #mDelta,#mDelta b{font-size:clamp(11px,1.5vw,15px);min-height:20px}
+  #panel.shaping{width:min(1170px,100vw);height:min(var(--room),790px);border-radius:6px;--gut:clamp(9px,1.6vw,22px)}
+  #panel.shaping #content{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) minmax(264px,42%);grid-template-rows:auto auto minmax(125px,1fr) auto auto auto;gap:0 var(--gut);padding-top:6px}
+  #panel.shaping .curveTabs{grid-area:1/1}
+  #panel.shaping .curveLegend{grid-area:2/1;margin-top:6px}
+  #panel.shaping #curveBox{grid-area:3/1;align-self:stretch;min-height:120px}
+  #panel.shaping #curveStats{grid-area:1/2;gap:4px;padding:0;border:0;font-size:12px}
+  #panel.shaping #curveStats b{font-size:clamp(13px,1.72vw,18px)}
+  #panel.shaping #pointControls{grid-area:2/2/4/3;align-self:center}
+  #panel.shaping .migration{grid-area:4/1}
+  #panel.shaping #ptNegativeRow{grid-area:4/2;justify-content:center}
+  #panel.shaping #error{grid-area:5/1/6/-1;margin:0}
+  #panel.shaping .actions{grid-area:6/1/7/-1}
+  #panel.shaping #pointEdit{margin:5px 0 0;padding:6px 8px}
+  #panel.shaping .pointTools button{padding:0 6px;font-size:13px}
+  #panel.shaping .pointTools b,#panel.shaping #pointCount{font-size:14px}
+  #panel.shaping #curveTip{font-size:12px}
+  #panel.shaping .ptRead{gap:5px}
+  #panel.shaping #timeStep{gap:4px}
+  #panel.shaping #timeStep button{min-width:35px;font-size:13px}
+  #panel.shaping #bendLabel{font-size:13px}
+  #panel.shaping #bendLabel b{font-size:18px}
+  @media(max-width:840px){
+   #mHead h1{display:none}
+   #mHead .mark{height:25px}
+   #mHead [id$=Wide]{gap:3px}
+   #panel.shaping #bendLabel span{display:none}
+   #panel.shaping .pointTools button{font-size:12px;padding:0 4px}
+   #panel.shaping .curveLegend{gap:5px}
+   #panel.shaping #curveStats b{font-size:13px}
+   #panel.shaping #pointIds{gap:7px}
+   #panel.shaping .pointTools{gap:4px}
+   #panel.shaping .pointTools b,#panel.shaping #pointCount{font-size:13px}
+   #panel.shaping #curveStats{font-size:11px}
+  }
+  @media(max-width:730px){
+   #panel.shaping .curveLegend small,.lower .rateBar .units,#mSegments{display:none}
+   #panel.shaping .curveLegend span{font-size:11px}
+   #panel.shaping .curveTabs{gap:3px}
+   #panel.shaping .curveTabs button{font-size:13px}
+   #mHead [id$=Wide] svg{display:none}
+   #mHead #mSettingsWide svg{display:block}
+   .lower .rateBar{width:100%;justify-content:space-between}
+   #mProbe span,#mProbe small{font-size:10px}
+   #mMode{gap:2px}
+   #mMode svg:last-child{display:none}
+   #mProbe b{font-size:14px}
+   #mEdit #mData span{font-size:10px}
+  }
+  @media(max-height:480px){
+   #panel.shaping{max-width:calc(100vw - var(--inL) - var(--inR));border-radius:0}
+   #panel.shaping .panelTop{min-height:36px;padding-block:0}
+   #panel.shaping .panelTop h2{font-size:16px}
+   #panel.shaping #close{min-height:35px;padding:5px}
+   #panel.shaping .curveTabs button{height:34px}
+   #panel.shaping #pointIds{min-height:30px}
+   #panel.shaping #pointIds button{width:30px;height:30px}
+   #panel.shaping #timeStep button,#panel.shaping .ptSlider button,#panel.shaping .pointTools button{height:32px;min-height:32px}
+   #panel.shaping .ptSlider{margin:2px 0}
+   #panel.shaping #bend{height:32px}
+   #panel.shaping #pointEdit{padding:4px 6px}
+   #panel.shaping #ptNegativeRow{min-height:29px;font-size:13px}
+   #panel.shaping .actions{padding-block:3px}
+   #panel.shaping .actions button{min-height:34px}
+   #panel.shaping .ptRead{gap:3px}
+   #panel.shaping #content{grid-template-rows:auto auto minmax(145px,1fr) auto auto auto}
+   #panel.shaping #pointControls{align-self:start;padding-top:3px}
+   #panel.shaping #curveTip{font-size:12px;line-height:1.25}
+   #panel.shaping .migration{padding-block:0;font-size:12px}
+   #panel.shaping .migration span{display:none}
+   #panel.shaping .migration button{min-height:29px}
+  }
+  @media(max-height:365px){
+   #panel.shaping #pointEdit{margin-top:3px}
+   #panel.shaping #curveTip{min-height:0}
+   #panel.shaping #content{padding-top:3px}
+   #panel.shaping #timeStep button,#panel.shaping .ptSlider button,#panel.shaping .pointTools button{height:30px;min-height:30px}
+   #panel.shaping .curveTabs button{height:32px}
+   #panel.shaping #pointIds button{width:28px;height:28px}
+   #panel.shaping #pointControls{padding-top:1px}
+   #mHead button{min-height:32px}
+  }
+ }
+}
+
+@media(max-width:950px),(max-width:1366px) and (pointer:coarse){
+ /* Avoid the browser scrollbar changing the layout at the small-screen breakpoint. */
+ @media(orientation:landscape) and (min-width:520px){
+  #panel.shaping #content{grid-template-rows:auto auto minmax(min-content,1fr) auto auto auto}
+  #panel.shaping #pointControls{align-self:center}
+  @media(max-height:480px){
+   #panel.shaping #curveBox{min-height:105px}
+   #panel.shaping #pointControls{align-self:start}
+   #panel.shaping #curveTip{white-space:normal;overflow-wrap:anywhere}
+  }
+  @media(max-width:620px){
+   #mHead{gap:4px}
+   #mHead h1,.plotTitle .trace.dots{display:none}
+   #mHead #mSave{width:50px}
+   #mHead [id$=Wide]{font-size:12px}
+   #mData>div:first-child label{font-size:11px}
+   #mTabs button,#mTabs span{font-size:12px;gap:3px}
+   #mAdjust{gap:3px}
+   #mRate,#mTime{font-size:23px}
+   #mDelta{font-size:11px}
+   .lower .rateBar,.lower .viewChoice{gap:3px}
+   #panel.shaping #content{grid-template-columns:minmax(0,1fr) 255px;column-gap:8px}
+   #panel.shaping .curveLegend span:before{width:10px}
+   #panel.shaping .curveLegend{gap:4px}
+  }
+ }
+ @media(orientation:portrait) and (max-height:620px){
+  #panel.shaping #content{gap:4px}
+  #panel.shaping #curveBox{min-height:110px}
+  #panel.shaping .panelTop{min-height:38px;padding-block:0}
+  #panel.shaping #close{min-height:35px}
+  #panel.shaping #pointEdit{margin-top:3px;padding:4px 7px}
+  #panel.shaping #pointIds{min-height:31px}
+  #panel.shaping #pointIds button{width:31px;height:31px}
+  #panel.shaping .ptRead{gap:3px}
+  #panel.shaping .ptSlider{margin-block:2px}
+  #panel.shaping #bend{height:35px}
+  #panel.shaping #timeStep button,#panel.shaping .ptSlider button{height:34px;min-height:34px}
+  #panel.shaping .actions{padding-block:4px}
+  #panel.shaping #ptNegativeRow{min-height:30px}
+ }
+}

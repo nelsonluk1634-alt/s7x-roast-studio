@@ -1,0 +1,41 @@
+// Served behind the Site's owner-only gate. Only explicit saves sync across devices.
+const html=__PAGE__;
+const manifest=__MANIFEST__;
+const icons=__ICONS__;
+const service=__SERVICE__;
+__MODEL__
+const failure=(status)=>new Response('Request failed',{status});
+async function curves(req,db){
+ if(req.method!=='POST'||req.headers.get('X-S7X')!=='1'||!req.headers.get('content-type')?.startsWith('application/json'))return failure(403);
+ const body=await req.text();
+ if(body.length>200000)return failure(413);
+ let ops;try{ops=JSON.parse(body)}catch{return failure(400)}
+ if(!Array.isArray(ops)||ops.length>50)return failure(400);
+ const batch=[];
+ for(const op of ops){
+  const r=op?.rec;
+  if(op?.type==='delete'&&typeof op.id==='string'&&op.id.length<120){
+   batch.push(db.prepare('DELETE FROM curves WHERE id=?').bind(op.id));continue;
+  }
+  if(!recordValid(r))return failure(422);
+  if(op.type==='save')batch.push(db.prepare('INSERT OR IGNORE INTO curves(id,saved_at,name,profile) VALUES(?,?,?,?)').bind(r.id,r.at,r.name,JSON.stringify(cleanState(r.s))));
+  else if(op.type==='rename')batch.push(db.prepare('UPDATE curves SET name=? WHERE id=?').bind(r.name,r.id));
+  else return failure(400);
+ }
+ batch.push(db.prepare('SELECT id, saved_at, name, profile FROM curves ORDER BY saved_at DESC, id DESC'));
+ const out=await db.batch(batch);
+ return Response.json(out.at(-1).results.map(r=>({id:r.id,name:r.name,at:r.saved_at,s:JSON.parse(r.profile)})),{headers:{'Cache-Control':'private, no-store'}})
+}
+function send(body,mime,more={}){return new Response(body,{headers:{'Content-Type':mime,'Cache-Control':'private, no-cache','X-Content-Type-Options':'nosniff',...more}})}
+export default {
+ async fetch(request,env){
+  const path=new URL(request.url).pathname;
+  if(path==='/api/curves')return curves(request,env.DB);
+  if(!['GET','HEAD'].includes(request.method))return failure(405);
+  if(path==='/'||path==='/index.html')return send(html,'text/html;charset=utf-8');
+  if(path==='/manifest.webmanifest')return send(JSON.stringify(manifest),'application/manifest+json');
+  if(path==='/sw.js')return send(service,'application/javascript;charset=utf-8',{'Service-Worker-Allowed':'/'});
+  if(Object.hasOwn(icons,path))return send(Uint8Array.from(atob(icons[path]),c=>c.charCodeAt(0)),'image/png');
+  return failure(404)
+ }
+};

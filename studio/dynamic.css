@@ -1,0 +1,170 @@
+.lower .rateBar{display:flex;align-items:center;gap:clamp(6px,1vw,16px);flex-shrink:0}
+.rateBar h2{display:flex;align-items:baseline;gap:6px}
+.rateBar .units{margin:0;font-size:13px;color:var(--muted)}
+.viewChoice{display:flex;align-items:center;gap:2px;background:var(--wash);padding:2px;border-radius:5px}
+.viewChoice button,#shape{padding:5px 10px;font-size:14px;border-radius:4px;min-height:30px}
+.viewChoice button[aria-pressed=true],.curveTabs button[aria-pressed=true]{background:var(--ink);color:white}
+#shape{border:1px solid var(--line);gap:5px}
+#shape svg{width:16px;height:16px}
+#rorKey,.curveLegend span{font-size:13px;font-weight:500;color:var(--muted);display:flex;align-items:center;gap:6px}
+#rorKey:before,.curveLegend span:before{content:'';width:21px;border-top:2px dashed #888}
+#rorKey:before{width:16px}
+#rorKey{overflow:hidden}
+#shape.accent{border-color:var(--red)}
+.probe{position:absolute;top:0;bottom:0;border-left:1px dashed var(--red);pointer-events:none}
+.probe i{position:absolute;left:-.5px;transform:translate(-50%,-50%);width:11px;height:11px;border-radius:100%;background:#fff;border:3px solid var(--red)}
+#tooltip{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px}
+#tooltip .live{font-weight:700;color:#ff93a5}
+#tooltip .live span{font-weight:500;color:#fff}
+#lowPlot canvas,#topPlot canvas{touch-action:pan-y;outline-offset:1px}
+#difference{font-size:clamp(12px,1vw,16px)}
+.lower:has(#difference:not([hidden])) #rorKey{display:none}
+@media(max-width:1250px){#difference b,#rorKey{display:none}}
+@media(max-width:950px),(max-width:1366px) and (pointer:coarse){
+ .lower .rateBar{gap:7px;min-width:0;flex-shrink:1}
+ .rateBar h2{gap:4px;font-size:14px}
+ .rateBar .units{font-size:11px}
+ .viewChoice{padding:1px}
+ .viewChoice button,#shape{padding:1px 7px;min-height:clamp(23px,3.5dvh,31px);font-size:12px}
+ #shape svg{display:none}
+ #mSegments{font-size:12px}
+ #mSegments svg{display:none}
+ #tooltip{font-size:12px;line-height:1.45;padding:7px 10px}
+ .curveLegend{gap:10px}
+ .curveLegend span,.curveLegend small{font-size:11px}
+ .curveLegend span:before{width:13px}
+ #mData>div:last-child span{font-size:11px}
+}
+@media(max-width:390px),(orientation:landscape) and (max-width:760px){
+ .rateBar .units{display:none}
+ .viewChoice button,#shape{padding:1px 5px}
+ .lower .rateBar{gap:4px}
+ #curveStats{font-size:13px}
+}
+.trace:first-child:before{border-color:var(--red)}
+.trace.dots:before{border-top:2px dashed #837a7e}
+.curveTabs,.curveLegend,#curveStats,.pointTools,.ptRead,.ptSlider,#pointIds{display:flex;justify-content:space-between;align-items:center;gap:7px}
+.curveTabs button{background:var(--wash);height:39px;border-radius:5px;flex:1;font-size:16px}
+#curveStats{padding:14px 0;margin-bottom:12px;border-bottom:1px solid #dedadc;color:var(--muted);font-size:13px}
+#curveStats div:nth-child(2){text-align:center}
+#curveStats div:last-child{text-align:right}
+#curveStats b{display:block;font-size:18px;margin-top:4px;color:var(--ink)}
+.curveLegend{gap:12px}
+.curveLegend b{font-size:19px}
+.curveLegend span:last-child:before{border-top:3px solid var(--red)}
+.curveLegend small{margin-right:auto;font-size:13px}
+#curveBox{height:clamp(165px,27dvh,295px);position:relative;margin:7px 0 11px}
+#curveBox canvas{cursor:crosshair;touch-action:none;user-select:none;-webkit-user-select:none}
+.pointTools{gap:8px}
+.pointTools b{margin-right:auto;white-space:nowrap;font-size:16px}
+#pointCount{color:var(--muted);font-size:14px;margin-left:3px}
+.pointTools button,.ptSlider button{font-size:14px;min-height:38px;padding:0 12px;border-radius:5px}
+.pointTools button:not(.primary),.ptSlider button{border:1px solid #d9d5d6;background:white}
+#pointEdit{background:#f7f6f6;border-radius:8px;padding:12px 15px;margin-top:13px}
+.ptRead{flex-wrap:wrap;min-height:32px}
+#pointIds{gap:4px}
+#pointIds button{width:31px;height:31px;color:var(--ink);border:1px solid var(--line);border-radius:50%;background:white;font-size:15px}
+#pointIds button[aria-pressed=true]{color:white;background:var(--red);border-color:var(--red)}
+#ptTime{font-size:17px}
+#bendLabel{color:var(--muted);margin-left:auto;font-size:16px}
+#bendLabel b{font-size:23px;color:var(--red)}
+.ptSlider{gap:13px;margin:6px 0}
+.ptSlider button{font-size:16px;min-width:58px}
+#content input#bend{accent-color:var(--red);height:42px;cursor:pointer;padding:0;margin:0;touch-action:pan-y;border:none;min-width:0;background:transparent;flex:1}
+#content input#bend:focus-visible{outline:1px solid var(--red);box-shadow:none}
+#pointEdit.empty .ptRead,#pointEdit.empty .ptSlider{opacity:.45}
+#pointEdit.empty #pointIds:before{content:"尚未添加控制点";font-size:13px;line-height:30px}
+#timeStep,#pointIds,#bendLabel{white-space:nowrap}
+#pointEdit.empty #bend{cursor:default}
+#content #curveTip{font-size:13px;line-height:1.5}
+#panel.shaping .actions{padding-top:12px;margin-top:14px}
+@media(max-width:600px){
+ #panel.shaping{width:96vw}
+ #panel.shaping #content{padding:12px 14px 16px}
+ .shaping .curveTabs{gap:4px}
+ .curveTabs button{height:35px;font-size:14px}
+ #curveStats{font-size:12px;padding:11px 0;margin-bottom:9px}
+ #curveStats b{font-size:15px}
+ .curveLegend{gap:7px}
+ .curveLegend small,.curveLegend span{font-size:12px}
+ #pointEdit{padding:10px;margin-top:10px}
+ #pointIds button{width:28px;height:28px;font-size:14px}
+ #ptTime{font-size:15px}
+ #bendLabel{font-size:14px}
+ #bendLabel b{font-size:19px}
+ .pointTools{gap:6px}
+ .pointTools button{font-size:13px;min-height:36px;padding:0 8px}
+ .pointTools b,#pointCount{font-size:14px}
+ #curveBox{height:clamp(145px,26dvh,265px)}
+}
+@media(max-width:360px){
+ .pointTools button{font-size:12px;padding:0 5px}
+ #panel.shaping #content{padding-inline:9px}
+ #curveStats b{font-size:13px}
+ .curveLegend small,.curveLegend span{font-size:11px}
+ .ptSlider button{min-width:46px;padding-inline:5px}
+}
+@media(orientation:landscape) and (max-height:540px) and (min-width:600px){
+ #panel.shaping{width:min(96vw,920px);max-height:97dvh}
+ .shaping .panelTop{padding:5px 16px}
+ #panel.shaping #content{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:4px 14px;padding:7px 14px}
+ .shaping .curveTabs{grid-column:1;grid-row:1}
+ .shaping .curveTabs button{height:32px;font-size:14px}
+ .shaping #curveBox{grid-column:1;grid-row:3;height:clamp(130px,42dvh,204px);margin:0}
+ .shaping .curveLegend{grid-column:1;grid-row:2;gap:5px}
+ .shaping .curveLegend small,.shaping .curveLegend span{font-size:11px}
+ .shaping #curveStats{grid-column:2;grid-row:1;padding:0;margin:0 0 6px;border:0;font-size:11px}
+ .shaping #curveStats b{font-size:14px;margin-top:1px}
+ .shaping #pointControls{grid-column:2;grid-row:2/4;align-self:start}
+ #panel.shaping .actions{grid-column:1/-1;margin:0;padding:4px 0}
+ .shaping .pointTools button{font-size:12px;min-height:31px;padding:0 6px}
+ .shaping .pointTools b{font-size:14px}
+ .shaping #pointEdit{padding:5px 9px;margin-top:6px}
+ .shaping #pointIds button{width:26px;height:26px}
+ .shaping #content #curveTip{font-size:11px;line-height:1.25}
+ .shaping #content #bend,.shaping .ptSlider button{height:32px;min-height:32px}
+ .shaping .ptSlider{margin:3px 0}
+ .shaping #bendLabel,.shaping #ptTime{font-size:14px}
+ .shaping #bendLabel b{font-size:16px}
+}
+.migration{display:flex;gap:6px;justify-content:space-between;align-items:center;background:var(--wash);border-radius:5px;font-size:13px;padding:5px 10px;margin-bottom:10px}
+.migration button{color:var(--red);min-height:34px;font-size:13px}
+@media(orientation:landscape) and (max-height:540px) and (min-width:600px){
+ .shaping .migration{grid-row:4;grid-column:1/-1;margin-bottom:0}
+}
+.negative:has(:disabled){opacity:.45;cursor:default}
+#dropSlot{min-width:0}
+#param6{flex:1;min-width:0}
+#negativeC,#content .negative input[type=checkbox]{appearance:auto;-webkit-appearance:checkbox;accent-color:var(--red);margin:0;width:16px;height:16px;padding:0;flex:none;cursor:pointer;box-shadow:none}
+#content .negative input[type=checkbox]{width:19px;height:19px}
+#content .negative{font-size:15px;font-weight:600;cursor:pointer}
+#content #ptNegativeRow{margin:-6px 0 8px;font-size:14px}
+#content #ptNegativeRow[hidden]{display:none}
+#negativeC:focus-visible,#content .negative input:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+@media(min-width:951px) and (max-width:1230px){
+ #param6{font-size:clamp(18px,1.85vw,22px)}
+ .negative.noCrack{font-size:12px}
+}
+@media(max-width:950px){
+ #param6{flex:none;width:100%;line-height:1.2;height:1.32em}
+}
+@media(orientation:landscape) and (max-height:540px) and (min-width:600px){
+ .shaping #ptNegativeRow{grid-column:1/-1;grid-row:5}
+}
+@media(min-width:951px) and (max-width:1350px){
+ #dropSlot .allowWord{display:none}
+}
+#curveBox #previewCurve{cursor:grab;outline-offset:2px}
+#timeStep{display:flex;align-items:center;gap:7px}
+#timeStep button{background:white;border:1px solid #d9d5d6;border-radius:5px;min-height:34px;min-width:40px;padding:0 5px;font-size:14px}
+@media(max-width:550px),(orientation:landscape) and (max-height:540px){
+ #pointIds{flex-basis:100%;justify-content:center;gap:8px}
+ #timeStep{gap:5px}
+ #timeStep button{min-width:37px;font-size:13px}
+ #bendLabel{white-space:nowrap}
+}
+@media(max-width:360px){
+ #timeStep button{padding:0 3px;min-width:32px}
+ #bendLabel{font-size:12px}
+ #bendLabel b{font-size:16px}
+}

@@ -1,0 +1,39 @@
+<div class="mob" id="mHead">
+ <div class="brand"><span class="mark" role="img" aria-label="S7X"></span><h1>烘焙节奏模拟器</h1></div>
+ <button id="mUndo" aria-label="撤销">@@Undo2@@</button>
+ <button id="mParamsWide">@@SlidersHorizontal@@烘焙参数</button>
+ <button id="mLibWide">@@Library@@曲线库</button>
+ <button id="mCompareWide">@@GitCompareArrows@@对照</button>
+ <button id="mSettingsWide" aria-label="设置">@@Settings@@</button>
+ <button id="mSave">保存</button>
+</div>
+<div class="mob" id="mInfo">
+ <div id="mProbe" hidden>
+  <div><span id="mAt"></span><b id="mClock"></b></div>
+  <div><span>豆表 °C</span><b id="mBean"></b><small id="mRefBean"></small></div>
+  <div><span>RoR / 30 秒</span><b id="mSpeed"></b><small id="mRefSpeed"></small></div>
+  <button id="mDismiss" aria-label="关闭读数">@@X@@</button>
+ </div>
+ <button id="mTotal"><span>总时间</span><b></b></button>
+ <button id="mMode">@@LockKeyholeOpen@@@@LockKeyhole@@<span></span>@@ChevronDown@@</button>
+ <button id="mParams">@@SlidersHorizontal@@烘焙参数</button>
+</div>
+<div class="mob" id="mAdjust">
+ <div id="mTabs" aria-label="选择调节区间"></div>
+ <div id="mEdit">
+  <div id="mData"><div><label for="mTime" id="mBand"></label><input id="mTime" aria-label="区间时长，分秒或秒数" autocomplete="off" enterkeyhint="done"></div>
+   <div><span>平均 RoR · °C / 30 秒</span><b id="mRate"></b></div></div>
+  <div id="mSlide"><button id="mMinus" aria-label="减少一秒">−1 s</button>
+  <input type="range" step="1" id="mRange" aria-label="调节时长">
+  <button id="mPlus" aria-label="增加一秒">+1 s</button></div>
+  <button id="mFixed" hidden>自动补时中 · 更换补时区间 @@ChevronRight@@</button>
+ </div>
+ <button id="mDelta" hidden></button>
+</div>
+<div class="mob" id="mNav">
+<button id="mCurve">@@ChartSpline@@编辑曲率</button>
+<button id="mHome" aria-label="模拟器，查看分段明细">@@ChartSpline@@模拟器</button>
+<button id="mLib">@@Library@@曲线库</button>
+<button id="mCompare">@@GitCompareArrows@@对照</button>
+<button id="mSettings">@@Settings@@设置</button>
+</div>
