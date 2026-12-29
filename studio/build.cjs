@@ -44,3 +44,10 @@ build('desktop','../desktop/S7X-Desktop.html','电脑版',desktopHelp);
 build('mobile','../mobile/S7X-Mobile.html','移动版','如果一直停在这里，请在 Mac 上解压移动版启动包，运行 mobile-launch.command，再用同一 Wi-Fi 下的手机扫码，在 Safari 或 Chrome 中打开。');
  // Internal responsive build used by the existing model tests and optional worker.
 build('auto','dist/S7X-Roast-Studio.html','动态 RoR',desktopHelp);
+
+// GitHub Pages publishes only these standalone pages.
+for(const [source,dir] of [['dist/S7X-Roast-Studio.html',''],['../desktop/S7X-Desktop.html','desktop'],['../mobile/S7X-Mobile.html','mobile']]){
+ const folder=require('path').join(__dirname,'../docs',dir);
+ fs.mkdirSync(folder,{recursive:true});
+ fs.copyFileSync(require('path').resolve(__dirname,source),require('path').join(folder,'index.html'));
+}

@@ -2,7 +2,9 @@
 
 ## V2.5.1 下载
 
-此仓库为私有仓库。请先在浏览器登录有权限的 GitHub 账号。GitHub 源码预览无法运行模拟器。
+[自动适配](https://nelsonluk1634-alt.github.io/s7x-roast-studio/) · [手机版](https://nelsonluk1634-alt.github.io/s7x-roast-studio/mobile/) · [电脑版](https://nelsonluk1634-alt.github.io/s7x-roast-studio/desktop/)
+
+网页版曲线保存在当前浏览器中。换设备前可导出 JSON。以下为离线下载。
 
 | 版本 | 入口 | 使用方法 |
 | --- | --- | --- |
@@ -10,7 +12,7 @@
 | [移动版](mobile/) | [下载 S7X-Mobile-Mac.zip](https://github.com/nelsonluk1634-alt/s7x-roast-studio/raw/refs/heads/main/mobile/S7X-Mobile-Mac.zip) | 在 Mac 完整解压，[用终端启动 phone.py](mobile/README.md)，同一 Wi-Fi 下手机扫码 |
 | 移动版单文件 | [下载 S7X-Mobile.html](https://github.com/nelsonluk1634-alt/s7x-roast-studio/raw/refs/heads/main/mobile/S7X-Mobile.html) | 独立触控布局。iPhone 文件预览不支持交互时请使用上一行的扫码方式 |
 
-如果链接提示 404，请在同一个浏览器里确认当前账号能打开仓库首页，再从对应文件夹进入文件页选择 Download raw file。
+GitHub Pages 从 main 分支的 docs 目录发布。
 
 手机版和电脑版共用 V2.5 的模拟算法。Git 备份里不含浏览器中保存的个人曲线。跨设备迁移请使用曲线库导出和导入 JSON。
 
