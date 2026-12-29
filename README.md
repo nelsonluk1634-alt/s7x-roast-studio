@@ -1,12 +1,20 @@
 # S7X 烘焙节奏模拟器
 
-## 直接使用
+## V2.5.1 下载
 
-解压备份后，用电脑浏览器打开 S7X-Roast-Studio-v1.html 即可回到旧版。打开 S7X-Roast-Studio-v2.html 可使用动态 RoR。打开 S7X-Roast-Studio-v2.1.html 可编辑控制点。打开 S7X-Roast-Studio-v2.2.html 可使用全程平滑的默认曲线。打开 S7X-Roast-Studio-v2.3.html 可使用 5 分钟滑条和 C 段负 RoR。打开 S7X-Roast-Studio-v2.4.html 可双向调整控制点时间和 RoR。S7X-Roast-Studio-v2.5.html 增加手机横竖屏曲率编辑与固定读数栏。七份 HTML 都能单独运行。
+此仓库为私有仓库。请先在浏览器登录有权限的 GitHub 账号。GitHub 源码预览无法运行模拟器。
 
-Git 保存的是程序和源码。浏览器中自己保存的曲线、草稿不在 Git 备份内。不同文件的浏览器存储可能互相独立。换版本前先在曲线库导出 JSON，然后在目标版本导入。旧版无法显示新版曲率，建议保留新版导出的原始 JSON。
+| 版本 | 入口 | 使用方法 |
+| --- | --- | --- |
+| [电脑版](desktop/) | [下载 S7X-Desktop.html](https://github.com/nelsonluk1634-alt/s7x-roast-studio/raw/refs/heads/main/desktop/S7X-Desktop.html) | 在电脑浏览器直接打开下载后的文件 |
+| [移动版](mobile/) | [下载 S7X-Mobile-Mac.zip](https://github.com/nelsonluk1634-alt/s7x-roast-studio/raw/refs/heads/main/mobile/S7X-Mobile-Mac.zip) | 在 Mac 完整解压，运行 `mobile-launch.command`，同一 Wi-Fi 下手机扫码 |
+| 移动版单文件 | [下载 S7X-Mobile.html](https://github.com/nelsonluk1634-alt/s7x-roast-studio/raw/refs/heads/main/mobile/S7X-Mobile.html) | 独立触控布局。iPhone 文件预览不支持交互时请使用上一行的扫码方式 |
 
-## 版本
+如果链接提示 404，请在同一个浏览器里确认当前账号能打开仓库首页，再从对应文件夹进入文件页选择 Download raw file。
+
+手机版和电脑版共用 V2.5 的模拟算法。Git 备份里不含浏览器中保存的个人曲线。跨设备迁移请使用曲线库导出和导入 JSON。
+
+## 原始 Git 备份中的版本
 
 | 标签 | 分支 | 内容 |
 | --- | --- | --- |
@@ -17,12 +25,11 @@ Git 保存的是程序和源码。浏览器中自己保存的曲线、草稿不�
 | v2.3.0 | feature/negative-c | 六段滑条默认到 05:00，C 段可选负 RoR |
 | v2.4.0 | fix/smooth-editing | 时长连续调整、加点保持原走势、控制点二维拖动及时间微调 |
 | v2.5.0 | feature/mobile-studio | 手机和平板布局、曲率全屏编辑、手机读数栏 |
-
-分支后续可以继续开发，固定版本请认准标签。
+| v2.5.1 | release/split-clients | 独立电脑与移动入口、Mac 扫码包 |
 
 ## 从备份恢复
 
-在解压后的目录打开终端，恢复到一个新目录。电脑需安装 Git。
+下载根目录的 S7X-Roast-Studio.bundle 文件，在其所在目录打开终端，用 Git 恢复到一个新目录。
 
 ```sh
 git clone S7X-Roast-Studio.bundle S7X
@@ -43,14 +50,14 @@ git switch -c restore-v24 v2.4.0
 git switch feature/mobile-studio
 ```
 
-仓库内各版本的入口均为 studio/dist/S7X-Roast-Studio.html。已编译的 HTML 无需运行构建命令。新版可用 Node.js 在 studio 目录运行 `node build.cjs` 重新构建，再用 `node checks.cjs` 校验。额外的界面测试依赖 jsdom 和 @napi-rs/canvas。
+V2.5.1 起正式入口位于 desktop 和 mobile 目录。studio/dist 下的自适应版本用于兼容性测试。开发时，在 studio 目录运行 `node build.cjs` 和 `python3 package-mobile.py` 重建，再用 `node checks.cjs` 和 `node test/editions.cjs` 校验。额外的界面测试依赖 jsdom 和 @napi-rs/canvas。
 
 ## 2.5 移动界面
 
 - 手机竖屏在底部点「编辑曲率」。横屏点 RoR 旁的区间曲率按钮，左侧看图，右侧调节。选点后，左右改时间，上下改 RoR，微调用 ±1s 和 ±0.1。点「应用曲率」才提交。
 - 在主图上拖动可在图表外查看时间、豆表温度和最近 30 秒的 RoR。点右侧关闭按钮回到总时间。模拟算法与 V2.4 相同。
 - 可选的 Mac 局域网启动包使用 macOS 的 Python 3。在可信的同一 Wi-Fi 下打开解压目录中的 mobile-launch.command，手机扫码访问显示的网址。关闭终端或按 Control + C 后停止。手机浏览器的记录由网址的主机和端口区分，更换网络前建议导出 JSON。二维码只在本机生成。
-- 在 studio 中执行 `node test/touch.cjs` 检查移动读数、控制点触摸、编辑中旋转与撤销，执行 `python3 -B test/lan.py` 模拟局域网请求。启动包中的 qrencoder.py 来自 ReportLab，许可条款见 lan/QR-LICENSE。
+- 在 studio 中执行 `node test/touch.cjs` 检查移动读数、控制点触摸、编辑中旋转与撤销，执行 `python3 -B test/lan.py` 模拟局域网请求。启动包中的 qrencoder.py 来自 ReportLab，许可条款见 mobile/QR-LICENSE。
 
 ## 2.4 动态 RoR 与控制点
 
@@ -82,10 +89,10 @@ git switch feature/mobile-studio
 - 30 秒窗口可以跨段。上一段末尾的升温分布会影响下一段开头读数。模型模拟的是温度走势，不预测热风或卤素灯的具体响应。
 - 导入 2.0 时沿用原曲率作为基线。「本段恢复默认」同时清除本段的旧曲率与控制点。
 
-## 回退到 2.4
+## 回退到 2.5
 
-直接打开压缩包内的 S7X-Roast-Studio-v2.4.html，或在 Git 仓库根目录运行以下命令，输出到尚不存在的文件名。
+从 bundle 恢复后，在仓库根目录运行以下命令，输出到尚不存在的文件名。
 
 ```sh
-git show v2.4.0:studio/dist/S7X-Roast-Studio.html > S7X-Roast-Studio-v2.4.html
+git show v2.5.0:studio/dist/S7X-Roast-Studio.html > S7X-Roast-Studio-v2.5.html
 ```

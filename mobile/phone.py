@@ -54,11 +54,11 @@ def page_handler(html, route, host):
     return Page
 
 def main():
-    html = Path('S7X-Roast-Studio-v2.5.html').read_bytes()
+    html = Path(__file__).with_name("S7X-Mobile.html").read_bytes()
     choices=list(dict.fromkeys(interfaces()))
     if not choices:
         sys.exit('没有检测到局域网地址。请先把 Mac 和手机连到同一 Wi-Fi。')
-    print('S7X  /  烘焙节奏模拟器  2.5')
+    print('S7X  /  烘焙节奏模拟器移动版  2.5.1')
     address=choices[0]
     if len(choices)>1:
         for i,ip in enumerate(choices,1):

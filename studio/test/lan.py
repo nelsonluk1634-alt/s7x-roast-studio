@@ -1,10 +1,10 @@
 import contextlib, io, sys
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'lan'))
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"mobile"))
 from phone import page_handler,show_code
 host='192.168.100.201:8757'
 path='/ABCDEF123456'
-html=Path('dist/S7X-Roast-Studio.html').read_bytes()
+html=Path("../mobile/S7X-Mobile.html").read_bytes()
 handler=page_handler(html,path,host)
 class Mock:
     def __init__(self,p,h):
