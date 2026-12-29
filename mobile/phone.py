@@ -13,11 +13,19 @@ def interfaces():
         if not name.startswith('en'):
             continue
         raw = subprocess.run(['/usr/sbin/ipconfig','getifaddr',name],capture_output=True,text=True)
-        if raw.returncode or not raw.stdout.strip():
-            continue
-        ip = ip_address(raw.stdout.strip())
-        if any(ip in net for net in PRIVATE):
-            yield str(ip)
+        candidates = raw.stdout.split() if raw.returncode == 0 else []
+        if not candidates:
+            # macOS can restrict access to the ipconfig service.
+            info = subprocess.run(['/sbin/ifconfig', name],capture_output=True,text=True)
+            candidates = [parts[1] for parts in map(str.split, info.stdout.splitlines())
+                          if len(parts) > 1 and parts[0] == 'inet']
+        for candidate in candidates:
+            try:
+                ip = ip_address(candidate)
+            except ValueError:
+                continue
+            if any(ip in net for net in PRIVATE):
+                yield str(ip)
 
 def show_code(url):
     from qrencoder import QRCode, QRErrorCorrectLevel

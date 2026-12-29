@@ -7,7 +7,7 @@
 | 版本 | 入口 | 使用方法 |
 | --- | --- | --- |
 | [电脑版](desktop/) | [下载 S7X-Desktop.html](https://github.com/nelsonluk1634-alt/s7x-roast-studio/raw/refs/heads/main/desktop/S7X-Desktop.html) | 在电脑浏览器直接打开下载后的文件 |
-| [移动版](mobile/) | [下载 S7X-Mobile-Mac.zip](https://github.com/nelsonluk1634-alt/s7x-roast-studio/raw/refs/heads/main/mobile/S7X-Mobile-Mac.zip) | 在 Mac 完整解压，运行 `mobile-launch.command`，同一 Wi-Fi 下手机扫码 |
+| [移动版](mobile/) | [下载 S7X-Mobile-Mac.zip](https://github.com/nelsonluk1634-alt/s7x-roast-studio/raw/refs/heads/main/mobile/S7X-Mobile-Mac.zip) | 在 Mac 完整解压，[用终端启动 phone.py](mobile/README.md)，同一 Wi-Fi 下手机扫码 |
 | 移动版单文件 | [下载 S7X-Mobile.html](https://github.com/nelsonluk1634-alt/s7x-roast-studio/raw/refs/heads/main/mobile/S7X-Mobile.html) | 独立触控布局。iPhone 文件预览不支持交互时请使用上一行的扫码方式 |
 
 如果链接提示 404，请在同一个浏览器里确认当前账号能打开仓库首页，再从对应文件夹进入文件页选择 Download raw file。
@@ -56,7 +56,7 @@ V2.5.1 起正式入口位于 desktop 和 mobile 目录。studio/dist 下的自�
 
 - 手机竖屏在底部点「编辑曲率」。横屏点 RoR 旁的区间曲率按钮，左侧看图，右侧调节。选点后，左右改时间，上下改 RoR，微调用 ±1s 和 ±0.1。点「应用曲率」才提交。
 - 在主图上拖动可在图表外查看时间、豆表温度和最近 30 秒的 RoR。点右侧关闭按钮回到总时间。模拟算法与 V2.4 相同。
-- 可选的 Mac 局域网启动包使用 macOS 的 Python 3。在可信的同一 Wi-Fi 下打开解压目录中的 mobile-launch.command，手机扫码访问显示的网址。关闭终端或按 Control + C 后停止。手机浏览器的记录由网址的主机和端口区分，更换网络前建议导出 JSON。二维码只在本机生成。
+- 可选的 Mac 局域网启动包使用 macOS 的 Python 3。在可信的同一 Wi-Fi 下[通过终端运行解压目录中的 phone.py](mobile/README.md)，手机扫码访问显示的网址。关闭终端或按 Control + C 后停止。手机浏览器的记录由网址的主机和端口区分，更换网络前建议导出 JSON。二维码只在本机生成。
 - 在 studio 中执行 `node test/touch.cjs` 检查移动读数、控制点触摸、编辑中旋转与撤销，执行 `python3 -B test/lan.py` 模拟局域网请求。启动包中的 qrencoder.py 来自 ReportLab，许可条款见 mobile/QR-LICENSE。
 
 ## 2.4 动态 RoR 与控制点

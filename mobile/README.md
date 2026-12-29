@@ -3,7 +3,7 @@
 **iPhone 和 Android 推荐通过同一 Wi-Fi 打开。** 在 Mac 下载 [S7X-Mobile-Mac.zip](https://github.com/nelsonluk1634-alt/s7x-roast-studio/raw/refs/heads/main/mobile/S7X-Mobile-Mac.zip)。如在代码页，请点 Download raw file。
 
 1. 将 Mac 和手机连到同一个可信 Wi-Fi，解压整个文件夹。
-2. 在 Mac 双击 `mobile-launch.command`。启动器需要 Python 3。如果提示权限不足，可以在终端输入 `python3 `（末尾有空格），把解压后的 `phone.py` 拖入终端，按回车。
+2. 在 Mac 打开「终端」，输入 `/usr/bin/python3 -Bu `（末尾保留一个空格），将解压目录里的 `phone.py` 拖进终端，按回车。仅运行从此私有仓库取得并已核对的代码。若 macOS 提示无法验证 `mobile-launch.command`，点「完成」，无需打开该文件或更改安全设置。
 3. 用手机相机扫描终端中的二维码，在 Safari 或 Chrome 中打开。如果二维码换行，请直接输入终端显示的完整网址。
 4. 保留终端窗口。按 Control + C 停止服务。下次启动时请重新扫码。
 
