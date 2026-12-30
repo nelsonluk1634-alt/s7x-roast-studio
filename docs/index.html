@@ -340,6 +340,31 @@ td{font-weight:550}
 }
 
 
+/* Keep the compensation control above the mode switch and out of the time cards. */
+@media (min-width:951px) {
+ .board:where(:has(#compWrap:not([hidden]))) {
+   height:auto;
+   min-height:clamp(var(--board-min,490px),calc(100svh - var(--head) - var(--foot) - var(--bank)),990px);
+ }
+ .modes{flex:none;display:flex;flex-direction:column;gap:7px}
+ #compWrap{order:-1;margin:0}
+}
+@media (min-width:951px) and (max-height:790px) {
+ .board{--board-min:425px}
+}
+@supports (appearance:base-select) and (position-area:block-start) {
+ #comp,#comp::picker(select){appearance:base-select}
+ #comp::picker(select){
+   position-area:block-start;position-try-fallbacks:none;
+   margin:0 0 4px;max-height:min(48vh,100%);overflow-y:auto;
+   border:1px solid var(--line);background:white;box-shadow:0 4px 16px #0002;
+ }
+ #comp::picker-icon{transform:rotate(180deg)}
+ #comp option{padding:7px 12px;cursor:pointer}
+ #comp option:checked{background:var(--red);color:white}
+ #comp option:not(:checked):hover{background:var(--pink)}
+}
+
 .mob,#mSegments,.mobileUnit,.phaseShort{display:none}
 #syncBar{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:13px;padding:4px 0;gap:10px}
 #syncNow{color:var(--red);min-height:36px}

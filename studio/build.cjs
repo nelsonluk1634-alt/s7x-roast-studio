@@ -17,7 +17,7 @@ function styles(target){
  // visibility and form rules from mobile.css for the desktop build.
  const desktop=target==='desktop';
  const media=desktop?'@media not all':target==='mobile'?'@media all':mobileRule;
- return [read('style.css'),desktop?phoneCss.split(mobileRule)[0]:phoneCss,
+ return [read('style.css'),...(target==='mobile'?[]:[read('lock.css')]),desktop?phoneCss.split(mobileRule)[0]:phoneCss,
    dynamicCss,desktop?'':read('touch.css'),
    desktop?'body{min-width:960px}':target==='mobile'?'h2 small{display:none}':'',
    '#startup{position:fixed;inset:0;z-index:100;background:white;padding:12vh 7vw;line-height:1.65}',
